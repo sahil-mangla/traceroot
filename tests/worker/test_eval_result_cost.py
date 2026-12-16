@@ -733,7 +733,7 @@ def _ingested_result(*spans, prices=PRICES, prices_later=None):
     the time the worker derives the result, when it has changed since ingest."""
     stored = []
 
-    def insert(_table, rows, column_names):
+    def insert(_table, rows, column_names, **_):
         for row in rows:
             record = dict(zip(column_names, row, strict=True))
             if record["cost"] is not None:
